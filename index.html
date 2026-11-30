@@ -216,7 +216,7 @@ tr.nr td{padding:3px 4px;text-align:left;vertical-align:middle;background:color-
 .cdm{flex-wrap:wrap;gap:10px 18px!important}
 .cdm a:last-child{color:var(--neg)}
 .cdm a.cf{background:var(--neg);color:#fff!important;padding:4px 10px;border-radius:10px}
-.nwk.n8{grid-template-columns:repeat(8,1fr)!important}
+.nwk.n8{grid-template-columns:repeat(8,1fr)!important}.nwk.n9{grid-template-columns:repeat(9,1fr)!important}
 .nwk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0}
 .nwk div{text-align:center;border-radius:8px;background:var(--bg);color:var(--mut);padding:4px 0;font-size:10.5px;border:1px solid var(--line)}
 .nwk div span{display:block;opacity:.85}
@@ -924,7 +924,11 @@ function nPlan(t){t=String(t||'');const U=t.toUpperCase(),re=/(?:^|[^A-Z])(DI|LU
  if(/CONTINU/.test(U)&&K.length>=2)for(let d=K[0].d;d!==K[K.length-1].d;d=(d+1)%7)S.add(d);
  if(S.has(0)&&(S.has(5)||S.has(6))&&![1,2,3,4].some(d=>S.has(d))){S.delete(0);S.add(7);if(det[0]){det[7]=det[0];delete det[0]}}
  const std=!S.size;if(std)[1,2,3,4].forEach(d=>S.add(d));const f=Math.min(...S);return{S,det,std,mn:f>0,mnd:f>0?f-1:-1,lost:[5,6].filter(d=>S.has(d)||(f>0&&d===f-1)).length}}
-function nWeek(t,code){const p=nPlan(t),c=code||'N1',lab=d=>d===p.mnd?'MN':p.S.has(d)?c:d===5||d===6?'RP':'';
+function nAct(w,c,ex){if(!w||!NC.includes(c))return null;const A=asgOf(w,c).filter(a=>a!==ex);if(!A.length)return null;const ds=wDays(wFirst(w)),D=[nxD(ds[0],-1),...ds,nxD(ds[6],1)];let any=false;
+ const P=D.map(k=>{const n={};A.forEach(a=>{const x=get(a,k)[0];if(x===c||x==='MN'||x==='RP'){n[x]=(n[x]||0)+1;if(x===c)any=true}});const b=Object.entries(n).sort((x,y)=>y[1]-x[1])[0];return b?b[0]:''});return any?{D,P}:null}
+function nWeek(t,code,w){const c0=code||'N1',ac=nAct(w,c0);if(ac){const lb=i=>i===0?'‹ Di':i===8?'Lu ›':NDL[i-1],ix=[0,1,2,3,4,5,6,7,8].filter(i=>(i>0&&i<8)||(ac.P[i]&&ac.P[i]!=='RP'));
+  return`<div class="nwk${ix.length>8?' n9':ix.length>7?' n8':''}">${ix.map(i=>{const x=ac.P[i],q=P[x]||(x?P.N1:null);return`<div${q?` style="background:${q[0]};color:${q[1]}"`:''}><span>${lb(i)}</span><b>${x||'·'}</b></div>`}).join('')}</div><p class="nwn">D’après le planning des agents (extraction).</p>`+((D=>Object.keys(D).length?'<div class="nwd">'+Object.entries(D).sort((a,b)=>a[0]-b[0]).map(([d,x])=>`<div><b>${NDL[(+d+6)%7]}/${NDL[d%7]}</b>${esc(x)}</div>`).join('')+'</div>':'')(nDet(nFix(t))))}
+ const p=nPlan(t),c=code||'N1',lab=d=>d===p.mnd?'MN':p.S.has(d)?c:d===5||d===6?'RP':'';
  const cell=d=>{const x=lab(d),q=P[x]||(x?P.N1:null);return`<div${q?` style="background:${q[0]};color:${q[1]}"`:''}><span>${d===7?'Lu ›':NDL[d]}</span><b>${x||'·'}</b></div>`},n8=p.S.has(7);
  return`<div class="nwk${n8?' n8':''}">${(n8?[0,1,2,3,4,5,6,7]:[0,1,2,3,4,5,6]).map(cell).join('')}</div>`+(p.std?'<p class="nwn">Nuits non précisées : semaine standard (MN lundi, nuits mardi → vendredi).</p>':'')+(p.lost===2&&p.S.has(7)?'<p class="nwn">Week-end travaillé jusqu’au lundi matin : RP décalés au mardi et au mercredi.</p>':p.lost===2?'<p class="nwn">Week-end travaillé : RP décalés au lundi et au mardi suivants.</p>':p.lost?'<p class="nwn">RP du week-end décalé au lundi suivant.</p>':'')+
   ((D=>Object.keys(D).length?'<div class="nwd">'+Object.entries(D).sort((a,b)=>a[0]-b[0]).map(([d,x])=>`<div><b>${NDL[(+d+6)%7]}/${NDL[d%7]}</b>${esc(x)}</div>`).join('')+'</div>':'')(nDet(nFix(t))))}
@@ -936,13 +940,14 @@ function cdDays(w){const ds=wDays(wFirst(w));return[nxD(ds[0],-1),...ds,nxD(ds[6
 function asgOf(w,c){if(!NC.includes(c))return[];const ds=wDays(wFirst(w)).concat([nxD(wFirst(w),7)]);return AGG.filter(a=>ds.some(k=>get(a[0],k)[0]===c)).map(a=>a[0])}
 function asRec(w,c){try{return JSON.parse(NU[w+'|AS_'+c]||'{}')}catch(e){return{}}}
 function openCD(w,c){ancOff();hideUd();const t=NU[w+'|'+c];if(t==null)return;const pv=!NC.includes(c),A0=asgOf(w,c);CD={w,c,A0};const ds=wDays(wFirst(w));
- $('cdt').innerHTML=pv?`🌙 Chantier prévu · ${wnum(w)}`:`${kChip(c)} Chantier de nuit · ${wnum(w)}`;$('cdp').textContent='Semaine du '+fd(ds[0])+' au '+fd(ds[6]);$('cdw').innerHTML=nWeek(t,pv?'N1':c);$('cdk').innerHTML=nCtH(nFix(t));$('cdx').textContent=t;
+ $('cdt').innerHTML=pv?`🌙 Chantier prévu · ${wnum(w)}`:`${kChip(c)} Chantier de nuit · ${wnum(w)}`;$('cdp').textContent='Semaine du '+fd(ds[0])+' au '+fd(ds[6]);$('cdw').innerHTML=nWeek(t,pv?'N1':c,pv?null:w);$('cdk').innerHTML=nCtH(nFix(t));$('cdx').textContent=t;
  $('cdl').textContent=pv?'Attribuer à :':'Agents sur ce chantier : touchez pour ajouter ou retirer (tout décocher = remis en prévu)';
  $('cda').innerHTML=AGG.map(a=>`<button data-a="${a[0]}" class="${A0.includes(a[0])?'on':''}" onclick="this.classList.toggle('on')">${esc(pre(a[0]))}</button>`).join('');
  $('cdo').textContent=pv?'Attribuer':'Enregistrer';$('cdd').textContent='🗑 Supprimer le chantier';$('cdd').classList.remove('cf');clearTimeout(rmCD.t);$('cda').parentElement.style.display=ro?'none':'';document.querySelector('#cdv .cdm').style.display=ro?'none':'';$('cdo').style.display=ro?'none':'';$('cdv').style.display='flex'}
 // pose la semaine de nuit pour un agent ; mémorise les anciennes valeurs pour pouvoir la retirer
 function asg1(a,w,t,nc,sn,rec){const p=nPlan(t),ds=wDays(wFirst(w)),mp=data[a]=data[a]||{},ks=[],old=rec[a]=rec[a]||{};
  const put=(k,x)=>{sn.v.push([a,k,mp[k]?mp[k].slice():null]);const v=get(a,k).slice();if(!(k in old))old[k]=v[0];v[0]=x;mp[k]=v;ks.push(k)};
+ {const ac=nAct(w,nc,a);if(ac){ac.D.forEach((k,i)=>{const x=ac.P[i],cur=get(a,k)[0];if(x&&cur!==x&&(x!=='RP'||cur===''))put(k,x)});if(ks.length){save(a,ks);sn.h.push(logH(a,ks.sort()[0],ks[ks.length-1],nc,0))}return}}
  if(p.mnd>=0&&!nBefore(a,ds[p.mnd]))put(ds[p.mnd],'MN');[...p.S].forEach(d=>put(d===7?nxD(ds[6],1):ds[d],nc));
  let lost=p.lost;if(lost){let k=p.S.has(7)?nxD(ds[6],2):nxD(ds[p.S.has(6)||p.mnd===6?6:5],1);for(let i=0;i<6&&lost>0;i++,k=nxD(k,1)){const cur=get(a,k)[0];if(cur==='RP'||cur==='F')continue;if(cur!=='')break;put(k,'RP');lost--}}
  if(ks.length){save(a,ks);sn.h.push(logH(a,ks.sort()[0],ks[ks.length-1],nc,0))}}
