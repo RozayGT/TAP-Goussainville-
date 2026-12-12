@@ -556,6 +556,8 @@ html td.c .b.kRSNCF{font-size:8.5px!important}
 html[data-skin] thead th,html[data-skin] th.nm{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .fzx{position:fixed;z-index:19;border-radius:5px;background:color-mix(in srgb,var(--ac) 45%,transparent);border:1.5px solid var(--ac);pointer-events:none;animation:fz .4s ease-out forwards}
 .wrap{position:relative}
+#hist .tx[onclick]{cursor:pointer}#hist .tx[onclick]:active{opacity:.6}
+td.hlh{box-shadow:inset 0 0 0 2px #fbbf24;animation:hlh .65s ease-in-out 4}@keyframes hlh{50%{background-color:#fbbf2440}}
 html.z80 .wrap table{zoom:.8}html.z65 .wrap table{zoom:.65}
 #zmb{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%) scale(.9);background:#1e1b4bdd;color:#fff;font:800 22px/1 -apple-system,system-ui,sans-serif;padding:12px 20px;border-radius:16px;z-index:60;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s}#zmb.o{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .selov{position:absolute;left:0;top:0;width:1px;height:1px;z-index:1;pointer-events:none;contain:layout size style}
@@ -1065,12 +1067,22 @@ function meB(){const b=$('mebtn');if(!b)return;if(me){b.textContent=iniA(me);b.s
 function renderH(){meB();const el=$('hist');if(vw!=='plan'){el.innerHTML='';return}
  const top=`<div class="hh"><b>Historique</b>${H.some(e=>!HID.includes(e.id))?'<a onclick="clrH()">Tout effacer</a>':''}</div>`;
  const V=H.filter(e=>!HID.includes(e.id));if(!V.length){el.innerHTML=top+'<div class="he">Aucune modification pour le moment</div>';return}
- el.innerHTML=top+V.slice(0,60).map(e=>{if(e.imp)return`<div class="hi"><span class="av">${e.by?iniA(e.by):'?'}</span><div class="tx"><b>${e.by?esc(pre(e.by)):'Quelqu’un'}</b> ${e.del?'a supprimé':e.re?'a réappliqué':'a importé'} l’extraction <b>${esc(e.imp)}</b>${e.nb?' ('+e.nb+' cases)':''}<small>${ago(e.t)}</small></div><button class="x" onclick="delH('${e.id}')" aria-label="Masquer">×</button></div>`;const p=P[e.c],cd=e.c?`<span class="cd" style="background:${p?p[0]:'#ddd'};color:${p?p[1]:'#000'}">${esc(e.c)}</span>`:'';
+ el.innerHTML=top+V.slice(0,60).map(e=>{if(e.imp)return`<div class="hi"><span class="av">${e.by?iniA(e.by):'?'}</span><div class="tx" onclick="goH('${e.id}')"><b>${e.by?esc(pre(e.by)):'Quelqu’un'}</b> ${e.del?'a supprimé':e.re?'a réappliqué':'a importé'} l’extraction <b>${esc(e.imp)}</b>${e.nb?' ('+e.nb+' cases)':''}<small>${ago(e.t)}</small></div><button class="x" onclick="delH('${e.id}')" aria-label="Masquer">×</button></div>`;const p=P[e.c],cd=e.c?`<span class="cd" style="background:${p?p[0]:'#ddd'};color:${p?p[1]:'#000'}">${esc(e.c)}</span>`:'';
   const qui=e.by?esc(pre(e.by)):'Quelqu’un',pour=e.by===e.ag?'pour lui-même':'pour '+esc(pre(e.ag)),per=e.d0===e.d1?'le '+fd(e.d0):'du '+fd(e.d0)+' au '+fd(e.d1);
   const act=e.cp?(wkey(wkS(e.d0))!==wkey(wkS(e.d1))?`a copié les semaines ${wnum(wkey(wkS(e.d0)))} à ${wnum(wkey(wkS(e.d1)))} de ${esc(pre(e.cp))}`:`a copié la semaine ${wnum(wkey(wkS(e.d0)))} de ${esc(pre(e.cp))}`):e.c?`a posé ${cd}`:'a effacé';
-  return`<div class="hi"><span class="av">${e.by?iniA(e.by):'?'}</span><div class="tx"><b>${qui}</b> ${act} ${pour} ${per}${e.l?' (ligne 2)':''}<small>${ago(e.t)}</small></div><button class="x" onclick="delH('${e.id}')" aria-label="Masquer">×</button></div>`}).join('')}
+  return`<div class="hi"><span class="av">${e.by?iniA(e.by):'?'}</span><div class="tx" onclick="goH('${e.id}')"><b>${qui}</b> ${act} ${pour} ${per}${e.l?' (ligne 2)':''}<small>${ago(e.t)}</small></div><button class="x" onclick="delH('${e.id}')" aria-label="Masquer">×</button></div>`}).join('')}
 try{H=JSON.parse(localStorage.getItem('tap_hist')||'[]')}catch(e){H=[]}
 setInterval(()=>{if(vw==='plan')renderH()},60000);
+function goH(id){const e=H.find(x=>x.id===id);if(!e)return;ancOff&&ANC&&ancOff();
+ if(e.imp){const t=String(e.imp),y=+((t.match(/20\d\d/)||[])[0]),m=MOIS.findIndex(x=>t.toLowerCase().startsWith(x.toLowerCase()));if(m<0)return;if(y&&y!==YR&&(y===2027||y===2028))swY();setTimeout(()=>{goMo(m,true);const w=document.querySelector('#main > .wrap');if(w)window.scrollTo({top:Math.max(0,w.getBoundingClientRect().top+scrollY-90),behavior:'smooth'})},120);return}
+ const a=e.ag,k=e.d0;if(!a||!k)return;const tm=a[0]==='p'?'P':'G';if(tm!==TEAM)setTeam(tm);const y=+k.slice(0,4);if(y!==YR&&(y===2027||y===2028))swY();
+ setTimeout(()=>{const w=document.querySelector('#main > .wrap');if(!w)return;const th=w.querySelector(`th[data-d="${k}"]`),nm=w.querySelector('th.nm');if(!th||!nm)return;
+  w.scrollTo({left:Math.max(0,(th.offsetLeft-nm.offsetWidth-(th.offsetWidth||36))*ZM),behavior:'smooth'});
+  const el=w.querySelector(`[data-s="${a}|${k}|0"]`),tr=el&&el.closest('tr');
+  if(tr&&w.scrollHeight>w.clientHeight+4){const hd=w.querySelector('thead');w.scrollTop=Math.max(0,(tr.offsetTop-(hd?hd.offsetHeight:0))*ZM)}
+  window.scrollTo({top:Math.max(0,w.getBoundingClientRect().top+scrollY-90),behavior:'smooth'});
+  document.querySelectorAll('td.hlh').forEach(x=>x.classList.remove('hlh'));const T=[];let d=k,n=0;const d1=e.d1||k;while(d<=d1&&n<62){const c=w.querySelector(`[data-s="${a}|${d}|0"]`),td=c&&c.closest('td');if(td){td.classList.add('hlh');T.push(td)}d=nxD(d,1);n++}
+  setTimeout(()=>T.forEach(x=>x.classList.remove('hlh')),2600)},150)}
 const TODAY=ymd(new Date());
 function goToday(){if(vw!=='plan')return;const w=document.querySelector('.wrap');if(!w)return;if(String(YR)!==TODAY.slice(0,4)){goMo(0);return}
  const t=new Date(TODAY+'T12:00');t.setDate(t.getDate()-((t.getDay()+6)%7));let k=ymd(t);if(k.slice(0,4)!==String(YR))k=YR+'-01-01';
