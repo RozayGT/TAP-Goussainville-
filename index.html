@@ -103,7 +103,7 @@ input[type=number]{width:66px;padding:6px;font-size:16px!important;border:1px so
 #svm .dv .d{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:6px 0;border-top:1px dashed var(--line)}#svm .dv .d span{flex:1}#svm .dv .d em{font-style:normal;color:var(--mut);display:block;font-size:11.5px}#svm .dv .d.old{opacity:.5}
 #svm .dv button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:5px 9px;font-size:12px;font-weight:700}#svm .dv button.r{color:#dc2626;border-color:#dc262666}#svm .dv button.cf{background:#dc2626;color:#fff;border-color:#dc2626}
 #svm .dv .bt{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}#svm .dv .bt:empty{display:none}#svm .dv.warn{border-color:#f59e0b;background:#f59e0b14}#svm .dv .wb{color:#b45309;font-size:12px;font-weight:700;margin:2px 0 4px}#svm .dv .sm{color:var(--mut);font-size:12px}
-html[data-theme=dark] #svm .dv .wb{color:#fbbf24}#svm .dv .me{font-size:10px;background:var(--ac);color:#fff;border-radius:6px;padding:1px 5px;margin-left:4px;font-style:normal}#svm .dv.old{opacity:.55}#svm .svh{margin:14px 0 4px;font-size:15px}
+html[data-theme=dark] #svm .dv .wb{color:#fbbf24}#svm .dv .me{font-size:10px;background:var(--ac);color:#fff;border-radius:6px;padding:1px 5px;margin-left:4px;font-style:normal}#svm .dv.old{opacity:.55}#svm .svh{margin:18px 0 4px;font-size:15px}#svm .dv~.msg,#svm .svh+.msg{margin:6px 0 4px;padding:12px;border:1px dashed var(--line);border-radius:14px;text-align:center}#svm .svh~.btn{margin-top:18px}
 .shk{animation:shk .35s}
 @keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 #who{position:fixed;inset:0;z-index:49;background:var(--hd);display:none;align-items:center;justify-content:center;padding:20px}
@@ -1185,7 +1185,7 @@ async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncod
 const ADMN='José',DAYMS=86400000,TS=()=>firebase.database.ServerValue.TIMESTAMP;
 function roC(){ro=TEAM==='P'||!CANW}
 function devT(){const u=navigator.userAgent||'';if(/iPhone/.test(u))return'iPhone';if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return'iPad';if(/Android/.test(u))return'Android';const b=/Edg\//.test(u)?'Edge':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'navigateur';return(/Mac/.test(u)?'Mac':/Windows/.test(u)?'PC':'Ordinateur')+' · '+b}
-function hm(t){const d=new Date(t),p=n=>String(n).padStart(2,'0'),td=new Date(),tm=new Date(Date.now()+DAYMS);const j=d.toDateString()===td.toDateString()?'aujourd’hui':d.toDateString()===tm.toDateString()?'demain':'le '+fd(d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()));return j+' à '+d.getHours()+' h '+p(d.getMinutes())}
+function hm(t){const d=new Date(t),p=n=>String(n).padStart(2,'0'),td=new Date(),tm=new Date(Date.now()+DAYMS);const j=d.toDateString()===td.toDateString()?'aujourd’hui':d.toDateString()===tm.toDateString()?'demain':'le '+d.getDate()+' '+['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][d.getMonth()];return j+' à '+d.getHours()+' h '+p(d.getMinutes())}
 const g1=p=>RT.ref(p).get().then(s=>s.val()).catch(()=>null);
 async function rdCnt(base){const[n,ok,last]=await Promise.all(['n','ok','last'].map(k=>g1(base+'/'+k)));return{n:n||0,ok:ok||0,last:last||0}}
 function lkBox(h){$('lkb').innerHTML=h;$('lk').style.display='flex';const i=$('lkb').querySelector('input');if(i)setTimeout(()=>i.focus(),250)}
@@ -1237,7 +1237,7 @@ async function vuUp(){if(!RT||!UID)return;let t=0;try{t=+localStorage.getItem('t
 
 // ---------- Liste admin : appareils et codes ----------
 function svAgo(t){if(!t)return'jamais';const d=(Date.now()-t)/1000;if(d<120)return'à l’instant';if(d<3600)return'il y a '+Math.round(d/60)+' min';if(d<86400)return'il y a '+Math.round(d/3600)+' h';const j=Math.round(d/86400);return j===1?'hier':'il y a '+j+' j'}
-function svDay(t){if(!t)return'?';const d=new Date(t),p=n=>String(n).padStart(2,'0');return fd(d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()))}
+const MAB=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];function svDay(t){if(!t)return'?';const d=new Date(t);return d.getDate()+' '+MAB[d.getMonth()]}
 async function svDev(note){svShow('<h2>📱 Appareils et codes</h2><p class="sub">Chargement…</p>');let D;
  try{D=await Promise.all(['membres','perso','essais','tentatives','pinset'].map(p=>RT.ref(p).get().then(s=>s.val()||{})))}catch(e){svShow(`<h2>📱 Appareils et codes</h2><p class="msg">Lecture impossible. Les nouvelles règles Firebase sont-elles publiées ?</p><button class="btn" onclick="svList()">Retour</button>`);return}
  const[MB,PS,ES,TE,PN]=D,now=Date.now(),old=t=>t&&now-t>30*DAYMS;
