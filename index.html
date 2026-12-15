@@ -95,6 +95,15 @@ input[type=number]{width:66px;padding:6px;font-size:16px!important;border:1px so
 #lk input:focus{outline:none;border-color:var(--ac)}
 #lk button{margin-top:14px;width:100%;border:0;border-radius:14px;padding:13px;font-size:16px;font-weight:700;background:var(--ac);color:#fff}
 #lk .er{color:var(--neg);font-size:13px;min-height:18px;margin-top:8px}
+#lk .nm2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}#lk .nm2 b{display:block;padding:11px 6px;border-radius:12px;border:1.5px solid var(--line);font-size:14px;cursor:pointer}#lk .nm2 b:active{background:var(--ac);color:#fff}
+#lk .st{font-size:12.5px;color:var(--mut);margin:-8px 0 12px;line-height:1.35}#lk .lk2{font-size:44px;margin:4px 0 6px}
+#lk button.alt{background:transparent;color:var(--ac);font-weight:600;margin-top:6px;padding:8px}
+#lk input::placeholder{letter-spacing:1px;font-size:16px}#lk input.cf{margin-top:10px}#lk input+input{margin-top:10px}
+#svm .dv{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;text-align:left}#svm .dv h4{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:6px}#svm .dv h4 small{font-weight:600;color:var(--mut);font-size:11px;margin-left:auto}
+#svm .dv .d{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:6px 0;border-top:1px dashed var(--line)}#svm .dv .d span{flex:1}#svm .dv .d em{font-style:normal;color:var(--mut);display:block;font-size:11.5px}#svm .dv .d.old{opacity:.5}
+#svm .dv button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:5px 9px;font-size:12px;font-weight:700}#svm .dv button.r{color:#dc2626;border-color:#dc262666}#svm .dv button.cf{background:#dc2626;color:#fff;border-color:#dc2626}
+#svm .dv .bt{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}#svm .dv .bt:empty{display:none}#svm .dv.warn{border-color:#f59e0b;background:#f59e0b14}#svm .dv .wb{color:#b45309;font-size:12px;font-weight:700;margin:2px 0 4px}#svm .dv .sm{color:var(--mut);font-size:12px}
+html[data-theme=dark] #svm .dv .wb{color:#fbbf24}#svm .dv .me{font-size:10px;background:var(--ac);color:#fff;border-radius:6px;padding:1px 5px;margin-left:4px;font-style:normal}#svm .dv.old{opacity:.55}#svm .svh{margin:14px 0 4px;font-size:15px}
 .shk{animation:shk .35s}
 @keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 #who{position:fixed;inset:0;z-index:49;background:var(--hd);display:none;align-items:center;justify-content:center;padding:20px}
@@ -616,7 +625,7 @@ html[data-skin] .wrap{backdrop-filter:none!important;-webkit-backdrop-filter:non
 <div class="view seg" id="view"></div>
 <div id="main"></div><div id="hist"></div><div id="st"></div><div id="tu"><div class="bx"><div class="gr"></div><button class="tx" onclick="tuEnd()" aria-label="Fermer">✕</button><div class="tc"><div class="em" id="tue"></div><h2 id="tut"></h2><p id="tup"></p><div class="dt" id="tud"></div></div><div class="bt"><button class="sk" id="tub" onclick="tuBack()">Passer</button><button class="nx" id="tun" onclick="tuNext()">Suivant</button></div></div></div><div id="nd"><div class="bx"><h3 id="ndt"></h3><p id="ndp"></p><div id="ndw"></div><textarea id="ndi" maxlength="1500" rows="2" placeholder="ex. Maintenance d’aiguille Orry" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,window.innerHeight*.4)+'px'"></textarea><div class="bt"><button class="dl" id="ndd" onclick="okN(true)">Supprimer</button><button class="sk" onclick="closeN()">Plus tard</button><button class="nx" onclick="okN()">Enregistrer</button></div><div class="bt" id="ndx" style="display:none"><button class="sk" onclick="closeN()">Fermer</button></div></div></div><div id="ix"><div class="bx"><h3 id="ixt"></h3><div id="ixb" class="ixb"></div><div class="bt"><button class="sk" id="ixc" onclick="closeIx()">Annuler</button><button class="nx" id="ixo">Importer</button></div></div></div><div id="cdv"><div class="bx"><h3 id="cdt"></h3><p id="cdp"></p><div id="cdk"></div><div id="cdw"></div><div id="cdx" class="cdx"></div><div><div class="cdl" id="cdl">Attribuer à :</div><div id="cda" class="cwa"></div></div><div class="bt"><button class="sk" onclick="closeCD()">Fermer</button><button class="nx" id="cdo" onclick="okCD()">Attribuer</button></div><div class="cdm"><a onclick="edCD()">✏️ Modifier le texte</a><a id="cdd" onclick="rmCD()">🗑 Supprimer le chantier</a></div></div></div><div id="pv"><div class="bx"><h3>🌙 Chantiers de nuit prévus</h3><p id="pvp"></p><div id="pvl"></div><textarea id="pvi" maxlength="1500" rows="2" placeholder="ex. Renouvellement de voie Louvres (LuMa à JeVe)" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,window.innerHeight*.35)+'px'"></textarea><div class="bt"><button class="sk" onclick="closeP()">Fermer</button><button class="nx" id="pvb" onclick="okP()">Ajouter</button></div></div></div><div id="cw"><div class="bx"><h3>📋 Copier une semaine</h3><p id="cwp"></p><div class="cwl">Lignes à copier :</div><div id="cwl" class="cwa"><button data-l="0" class="on" onclick="this.classList.toggle('on')">Ligne 1</button><button data-l="1" onclick="this.classList.toggle('on')">Ligne 2</button></div><div class="cwl">Vers :</div><div id="cwa" class="cwa"></div><div class="cwl">Vers les semaines (une ou plusieurs) :</div><div id="cwk" class="cwk"></div><div id="cwn" class="cwn"></div><div class="bt"><button class="sk" onclick="$('cw').style.display='none'">Annuler</button><button class="nx" onclick="doCopy()">Copier</button></div></div></div><div id="who"><div class="bx"><h2>Qui êtes-vous ?</h2><p>Choisissez votre nom (une seule fois)</p><div id="wl"></div></div></div>
 <div id="upd" style="display:none;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#e8871e;color:#fff;padding:10px 14px;border-radius:12px;z-index:30;justify-content:space-between;align-items:center;gap:8px"><span id="ut"></span><button onclick="location.reload()" style="border:0;border-radius:8px;padding:6px 12px;font-weight:700">Actualiser</button></div><div id="ov" onclick="closeS()"></div><div id="ud"><span id="udt"></span><button onclick="undo()">↶ Annuler</button></div><div id="sh"></div>
-<script>
+<script>var PERSO=null,CANW=true,OLD=false,LKM=null;
 const P={CA:['#8cb4e5','#1f2a44','Congés annuel'],RU:['#bcdeed','#2e7d8c','Repos supplémentaire'],RQ:['#8cb4e5','#1f2a44','Repos compensateur'],RN:['#8cb4e5','#1f2a44','Repos comp. de nuit'],RP:['#bcdeed','#2e7d8c','Repos périodique'],VT:['#8cb4e5','#1f2a44','Repos suppl. temps partiel'],RPS:['#bcdeed','#2e7d8c','Repos suppl. (lundi/vendredi) · 10 par an'],F:['#ffc878','#8a4b00','Jour férié'],VM:['#c9c9c9','#404040','Visite médicale'],MN:['#1f3a5f','#fff','Montée de nuit'],N1:['#17375e','#fff','N1'],N2:['#17375e','#fff','N2'],N3:['#17375e','#fff','N3'],N4:['#17375e','#fff','N4'],CS:['#d99694','#7a1f1f','Congés suppl. (mariage, naissance)'],MA:['#d99694','#7a1f1f','Maladie'],AY:['#d99694','#7a1f1f','Congé syndical'],DC:['#d99694','#7a1f1f','Grève journée complète'],DB:['#d99694','#7a1f1f','Grève 1/2 journée'],DA:['#d99694','#7a1f1f','Grève 1h'],AST:['#00ab35','#fff','Astreinte'],FOR:['#ffff69','#5c5c00','Formation'],'RÉU':['#c4b5fd','#4c1d95','Réunion d’équipe'],RMU:['#ffb199','#7c2d12','Réunion REq UTM'],RSNCF:['#9ca3af','#111827','Représentant SNCF'],RDV:['#d8b4fe','#581c87','Rendez-vous'],SEC:['#e4dcff','#4c1d95','Semaine sécu'],'ÉCO':['#ef4444','#ffffff','École (alternance)']};
 const AGC=['#ff6b6b','#ffa94d','#4dabf7','#9775fa','#20c997','#f06595','#fab005','#15aabf','#82c91e','#e64980'];
 const AGG=[['a0','HOUDAIFA Allan','hmt3','REq'],['a1','ROULLEAU Antony','hmt3'],['a2','GONCALVES FRASCO José','hmt3'],['a3','SOLARZ Christophe','hmt3'],['a4','SIME SANDJON Ethane'],['a5','DUPARC Jimmy'],['a6','GANDEGA Mohammed','','','alt']];
@@ -671,7 +680,7 @@ function delP(c){setP(PV.w,c,'');if(PV.ed===c){PV.ed=null;$('pvi').value=''}rP()
 function okP(){const t=$('pvi').value.trim();if(!t){if(!pvK(PV.w).length)$('pvi').focus();else closeP();return}setP(PV.w,PV.ed||('P_'+Date.now().toString(36)),t);PV.ed=null;$('pvi').value='';rP();draw()}
 function closeP(){$('pv').style.display='none';PV=null}
 function closeN(){$('nd').style.display='none';NQ=null}
-function okN(del){if(!NQ)return;if(!del&&isF(NQ.code)&&!$('ndi').value.trim()&&NU[NQ.wks[0]+'|'+NQ.code]){del=true;$('ndd').classList.add('cf')}if(del){const e=$('ndd');if(!e.classList.contains('cf')){e.classList.add('cf');e.textContent='Confirmer ?';clearTimeout(okN.t);okN.t=setTimeout(()=>{e.classList.remove('cf');e.textContent='Supprimer'},4000);return}}
+function okN(del){if(!NQ)return;if(!CANW){roMsg();return}if(!del&&isF(NQ.code)&&!$('ndi').value.trim()&&NU[NQ.wks[0]+'|'+NQ.code]){del=true;$('ndd').classList.add('cf')}if(del){const e=$('ndd');if(!e.classList.contains('cf')){e.classList.add('cf');e.textContent='Confirmer ?';clearTimeout(okN.t);okN.t=setTimeout(()=>{e.classList.remove('cf');e.textContent='Supprimer'},4000);return}}
  const NQc=NQ.code,t=del?'':$('ndi').value.trim(),snN={v:[],nu:{...NU},h:[]},dlab=del?kLab(NQ.code):'';
  const QC=NQ.grp||[NQ.code];for(const qc of QC){NQ.code=qc;
  if(del&&isF(NQ.code)){const a=NQ.code.slice(4),mp=data[a]=data[a]||{},ks=[];const impOld=k=>{for(const r of Object.values(IMP)){const x=(r.c||{})[a+'|'+k];if(x&&x[1]==='FOR')return x[0]}return null};
@@ -902,13 +911,13 @@ function showIx(){const R=IXR,old=Object.entries(IMP).find(([,v])=>v.ti===R.ti);
 function closeIx(){$('ix').style.display='none';IXR=null}
 function nuSet(key,t){const[w,c]=key.split('|');if(t)NU[key]=t;else delete NU[key];if(RT)RT.ref('nuits/'+w+'/'+c).set(t||null).catch(()=>{})}
 function saveImp(){try{localStorage.setItem('tap_imp',JSON.stringify(IMP));localStorage.setItem('tap_nuits',JSON.stringify(NU))}catch(e){}}
-function doImp(){const R=IXR;if(!R)return;const KEEP=new Set([...document.querySelectorAll('#ixb .ixk input:checked')].map(i=>+i.dataset.i));if(R.rep&&$('ixrep')&&$('ixrep').checked)delImp(R.rep,1);
+function doImp(){const R=IXR;if(!R)return;if(!CANW){roMsg();return}const KEEP=new Set([...document.querySelectorAll('#ixb .ixk input:checked')].map(i=>+i.dataset.i));if(R.rep&&$('ixrep')&&$('ixrep').checked)delImp(R.rep,1);
  const id='I'+Date.now().toString(36),rec={t:Date.now(),by:me||'',f:R.f,ti:R.ti,ex:R.ex||'',c:{},n:{},o:{},u:{},m:{}},by={};
  for(const[oi,o]of R.ops.entries()){if(KEEP.has(oi))continue;const L=o.code==='AST'?1:0,ck=o.a+'|'+o.k+(L?'|2':'');const cur=get(o.a,o.k);if(!L&&keepP(o.code,cur[0]))continue;rec.o[ck]=o.code;if(L?(cur[1]&&cur[1]!=='AST'):isMan(o.a,o.k,cur[0]))rec.m[ck]=cur[L];if(cur[L]===o.code)continue;rec.c[ck]=[cur[L],o.code];const v=cur.slice();v[L]=o.code;(data[o.a]=data[o.a]||{})[o.k]=v;(by[o.a]=by[o.a]||[]).push(o.k)}
  for(let[key,t]of Object.entries(R.nu)){if(key.includes('|P_x'))key=key.replace('|P_x','|P_'+id.slice(1)+'_');rec.u[key]=t;const old=NU[key]||'';if(old===t)continue;rec.n[key]=[old,t];nuSet(key,t)}
  Object.entries(by).forEach(([a,ks])=>save(a,ks));IMP[id]=rec;saveImp();if(RT){RT.ref('imports/'+id).set(rec).catch(e=>$('st').textContent='⚠️ Extraction non enregistrée : ajoutez « imports » dans les règles Firebase');RT.ref('historique').push({by:me||'',imp:R.ti,nb:Object.keys(rec.c).length,t:Date.now()}).catch(()=>{})}
  closeIx();vw='imp';draw()}
-function delImp(id,silent){const rec=IMP[id];if(!rec)return;const by={},O=rec.o||{},Cc=rec.c||{},M=rec.m||{};
+function delImp(id,silent){const rec=IMP[id];if(!rec)return;if(!CANW){roMsg();return}const by={},O=rec.o||{},Cc=rec.c||{},M=rec.m||{};
  // tout ce que l'extraction a écrit est retiré ; seules les saisies faites à la main (avant ou après l'import) restent
  for(const ck of new Set([...Object.keys(O),...Object.keys(Cc)])){const[a,k,l2]=ck.split('|'),L=l2?1:0,n=ck in O?O[ck]:(Cc[ck]||[])[1],cur=get(a,k);if(cur[L]!==n||Object.entries(IMP).some(([j,r])=>j!==id&&(r.o||{})[ck]===n))continue;
   let back=M[ck];if(back===undefined){const o=(Cc[ck]||[])[0];back=o&&PROT.includes(o)?o:''}if(!back&&!L)back=dflt(k)[0];
@@ -981,7 +990,7 @@ function saveAs(w,c,rec){nuSet(w+'|AS_'+c,Object.keys(rec).length?JSON.stringify
 function toPrevu(w,c,t){nuSet(w+'|'+c,'');nuSet(w+'|P_r'+Date.now().toString(36),t)}
 function closeCD(){$('cdv').style.display='none';CD=null}
 function edCD(){const{w,c}=CD;closeCD();if(NC.includes(c))openN([w],c);else{openP(w,wFirst(w));edP(c)}}
-function okCD(){if(!CD)return;const T=[...document.querySelectorAll('#cda button.on')].map(b=>b.dataset.a),{w,c,A0}=CD,pv=!NC.includes(c),t=NU[w+'|'+c];
+function okCD(){if(!CANW){roMsg();return}if(!CD)return;const T=[...document.querySelectorAll('#cda button.on')].map(b=>b.dataset.a),{w,c,A0}=CD,pv=!NC.includes(c),t=NU[w+'|'+c];
  if(pv&&!T.length){$('cdp').textContent='Choisissez au moins un agent.';return}
  const sn={v:[],nu:{...NU},h:[]},nc=pv?(NC.find(x=>!NU[w+'|'+x])||'N1'):c,rec=asRec(w,nc),add=T.filter(a=>!A0.includes(a)),rem=A0.filter(a=>!T.includes(a));
  rem.forEach(a=>un1(a,w,nc,sn,rec));add.forEach(a=>asg1(a,w,t,nc,sn,rec));
@@ -1001,7 +1010,7 @@ function tg(){const n=document.documentElement.dataset.theme=='dark'?'light':'da
 let me=null,H=[],RT=null;try{me=localStorage.getItem('tap_me')}catch(e){}
 const nmA=id=>(ALL.find(x=>x[0]==id)||[0,'?'])[1],pre=id=>{const p=nmA(id).split(' ');return p[p.length-1]};
 const iniA=id=>{const p=nmA(id).split(' ');return(p[0][0]+p[p.length-1][0]).toUpperCase()};
-function who(){ancOff();$('wl').innerHTML=AGG.map(a=>`<button onclick="pickMe('${a[0]}')"><span class="av">${iniA(a[0])}</span><span>${name(a)}</span></button>`).join('');$('who').style.display='flex'}
+function who(){ancOff();if(!OLD&&RT&&UID){lkNames('',{cancel:true});return}$('wl').innerHTML=AGG.map(a=>`<button onclick="pickMe('${a[0]}')"><span class="av">${iniA(a[0])}</span><span>${name(a)}</span></button>`).join('');$('who').style.display='flex'}
 
 const TU=[['👋','Bienvenue sur TAP','Le planning de l’équipe, partagé en direct.\n\nGlissez pour avancer.'],
 ['🧭','Naviguer','Touchez un mois en haut, puis faites glisser le planning.\n\nPincez avec deux doigts pour voir plus de jours (100 %, 80 %, 65 %).\n\n⇄ change d’année. En violet : les vacances.'],
@@ -1064,7 +1073,7 @@ function saveLH(){try{localStorage.setItem('tap_hist',JSON.stringify(H.slice(0,1
 let HID=[];try{HID=JSON.parse(localStorage.getItem('tap_hid')||'[]')}catch(e){}
 function delH(id){if(id[0]==='L'){H=H.filter(x=>x.id!==id);saveLH()}else{HID.push(id);HID=HID.slice(-500);try{localStorage.setItem('tap_hid',JSON.stringify(HID))}catch(e){}}renderH()}
 function clrH(){H.forEach(e=>{if(!HID.includes(e.id))HID.push(e.id)});HID=HID.slice(-500);try{localStorage.setItem('tap_hid',JSON.stringify(HID))}catch(e){}H=H.filter(e=>e.id[0]!=='L');saveLH();renderH()}
-function meB(){const b=$('mebtn');if(!b)return;if(me){b.textContent=iniA(me);b.style.display='flex'}else b.style.display='none'}
+function meB(){const b=$('mebtn');if(!b)return;if(!CANW){b.textContent='👁';b.title='Consultation seule · toucher pour se connecter';b.style.display='flex'}else if(me){b.textContent=iniA(me);b.title='';b.style.display='flex'}else b.style.display='none'}
 function renderH(){meB();const el=$('hist');if(vw!=='plan'){el.innerHTML='';return}
  const top=`<div class="hh"><b>Historique</b>${H.some(e=>!HID.includes(e.id))?'<a onclick="clrH()">Tout effacer</a>':''}</div>`;
  const V=H.filter(e=>!HID.includes(e.id));if(!V.length){el.innerHTML=top+'<div class="he">Aucune modification pour le moment</div>';return}
@@ -1105,7 +1114,7 @@ function draw(){const w=document.querySelector('.wrap'),sx=w?w.scrollLeft:0,sy=w
 // ---------- Équipe affichée : Goussainville (saisie) / Pierrefitte (consultation) ----------
 
 function astInfo(a,w){const ds=wDays(wFirst(w)).filter(k=>get(a,k).includes('AST'));const t=ds.length?fd(ds[0])+(ds.length>1?' → '+fd(ds[ds.length-1]):''):'';$('st').textContent='';ixMsg('🔔 Astreinte Pierrefitte · '+wnum(w),`<p><b>${esc(nmA(a))}</b> est d’astreinte${t?' du '+t:''}</p><p class="ixn">Détail dans l’onglet Pierrefitte.</p>`)}
-function setTeam(t){if(t===TEAM)return;TEAM=t;AG=t==='P'?AGP:AGG;ro=t==='P';yAg=null;try{localStorage.setItem('tap_team',t)}catch(e){}if(t==='P'&&vw==='cnt')vw='plan';closeS&&$('sh').classList.contains('o')&&closeS();draw();if(vw==='plan')setTimeout(()=>goMo(mo,false),0)}
+function setTeam(t){if(t===TEAM)return;TEAM=t;AG=t==='P'?AGP:AGG;roC();yAg=null;try{localStorage.setItem('tap_team',t)}catch(e){}if(t==='P'&&vw==='cnt')vw='plan';closeS&&$('sh').classList.contains('o')&&closeS();draw();if(vw==='plan')setTimeout(()=>goMo(mo,false),0)}
 function roS(a,k){sel=[a,k];const ag=ALL.find(x=>x[0]==a),d=new Date(k+'T12:00'),v=get(a,k),ex=k=>{const p=P[k];return p?`<div class="roc"><span class="cd" style="background:${p[0]};color:${p[1]}">${k}</span>${esc(p[2])}</div>`:''};
  $('sh').innerHTML=`<div class="tt"><span>${name(ag)} · ${d.getDate()} ${MOIS[d.getMonth()]}</span><button onclick="closeS()">×</button></div><div class="ron">👁️ Consultation : planning rempli par l’extraction</div>${nInfo(a,k)}${v[0]||v[1]?ex(v[0])+ex(v[1]):'<div class="roc" style="color:var(--mut)">Jour travaillé (rien de posé)</div>'}${NT[a+'|'+k]?`<div class="roc">💬 ${esc(NT[a+'|'+k])}</div>`:''}`;
  markS();$('sh').scrollTop=0;$('sh').classList.add('o');shT=Date.now();$('ov').classList.add('o')}
@@ -1138,16 +1147,22 @@ function startRT(){const rt=RT;if(!rt||startRT.on)return;startRT.on=1;syS('sync'
 db={doc:p=>({update:o=>rt.ref(p+'/d').update(o.d),set:o=>rt.ref(p).set(o)})};
 $('st').textContent='';
 ALL.forEach(a=>rt.ref('planning/'+a[0]+'/d').on('value',s=>{const v=s.val()||{};{const o={};for(const k in v){const x=v[k];o[k]=Array.isArray(x)?[x[0]||'',x[1]||'']:[(x&&x[0])||'',(x&&x[1])||'']}data[a[0]]=o;try{localStorage.setItem('tap27_'+a[0],JSON.stringify(o))}catch(e){}drawSoon()}},e=>{if(e&&/permission/i.test(e.code||e.message||''))lockShow(MEMBER?'🔑 Le code d’équipe a changé : entrez le nouveau code.':'🔒 Sécurité renforcée : entrez le code d’équipe une fois.');else $('st').textContent='⚠️ Connexion impossible : vérifiez les règles Firebase'}))}
-function lockShow(msg){delete document.documentElement.dataset.sy;if($('syt'))$('syt').textContent='';if(!startRT.on&&$('lk').style.display==='flex')return;startRT.on=0;try{RT&&['notes','nuits','imports','historique'].concat(ALL.map(a=>'planning/'+a[0]+'/d')).forEach(p=>RT.ref(p).off())}catch(e){}try{localStorage.removeItem('tap_ok')}catch(e){}$('pin').value='';$('lk').style.display='flex';if(msg)$('er').textContent=msg;setTimeout(()=>$('pin').focus(),300)}
+function lockShow(msg){delete document.documentElement.dataset.sy;if($('syt'))$('syt').textContent='';if(!startRT.on&&$('lk').style.display==='flex')return;startRT.on=0;try{RT&&['notes','nuits','imports','historique'].concat(ALL.map(a=>'planning/'+a[0]+'/d')).forEach(p=>RT.ref(p).off())}catch(e){}try{localStorage.removeItem('tap_ok')}catch(e){}if(OLD)lkTeam(msg);else lkNames(msg)}
 (async()=>{if(!CFG.databaseURL){return}
 try{const v='10.12.2';await ld(`https://www.gstatic.com/firebasejs/${v}/firebase-app-compat.js`);await ld(`https://www.gstatic.com/firebasejs/${v}/firebase-database-compat.js`);
 firebase.initializeApp(CFG);RT=firebase.database();
  // connexion anonyme : chaque appareil a une identité ; Firebase vérifie le code d’équipe lui-même
  try{await ld(`https://www.gstatic.com/firebasejs/${v}/firebase-auth-compat.js`);const cr=await firebase.auth().signInAnonymously();UID=cr.user&&cr.user.uid}catch(e){UID=null}
- if(UID){try{MEMBER=(await RT.ref('membres/'+UID).once('value')).exists()}catch(e){}}
- let ok=null;try{ok=localStorage.getItem('tap_ok')}catch(e){}
- if(MEMBER||ok===PH)startRT();else lockShow()}
-catch(e){$('st').textContent='⚠️ Hors ligne : saisies locales uniquement';syS('off')}})();
+ if(UID){try{MEMBER=(await RT.ref('membres/'+UID).once('value')).exists()}catch(e){}
+  try{await RT.ref('pinset').get();OLD=false}catch(e){OLD=true}
+  if(!OLD){try{const p=(await RT.ref('perso/'+UID).get()).val();if(p&&p.ag){if((await RT.ref('pinset/'+p.ag).get()).val())PERSO=p.ag;else RT.ref('perso/'+UID).remove().catch(()=>{})}}catch(e){}}}
+ else OLD=true;
+ CANW=OLD||!!PERSO;if(PERSO){me=PERSO;try{localStorage.setItem('tap_me',me)}catch(e){}}roC();
+ let ok=null,rq=null;try{ok=localStorage.getItem('tap_ok');rq=localStorage.getItem('tap_ro')}catch(e){}
+ if(PERSO||(OLD&&(MEMBER||ok===PH))){$('lk').style.display='none';startRT();vuUp();draw();if(OLD&&!me)who()}
+ else if(OLD)lkTeam();
+ else lkNames('',MEMBER?{intro:'Sécurité renforcée : choisissez votre nom et créez votre code personnel.'}:null)}
+catch(e){$('st').textContent='⚠️ Hors ligne : saisies locales uniquement';syS('off');let ok=null;try{ok=localStorage.getItem('tap_ok')}catch(_){}if(ok!==PH){OLD=true;lkTeam()}}})();
 // ---- Version automatique : 1.0 au premier envoi de index.html sur GitHub, puis 1.1, 1.2... à chaque mise à jour ----
 let cur=null;
 function repo(){const h=location.hostname,p=location.pathname.split('/').filter(Boolean);
@@ -1166,14 +1181,85 @@ function busy(){const on=id=>{const e=$(id);return e&&getComputedStyle(e).displa
 chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});addEventListener('focus',chk);addEventListener('online',chk);setInterval(()=>{if(!document.hidden)chk()},10*60*1000);
 const PH='6cb6796abc23a6fadd39aeefe4ee140f7918957528208267be8cb9d3e77236ae';
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('tapgsv:'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function unlock(){const v=$('pin').value.trim();let ok=false;
- if(RT&&UID){try{await RT.ref('membres/'+UID).set({code:v,t:Date.now(),qui:me?pre(me):'(nom pas encore choisi)'});ok=true;MEMBER=true}catch(e){
-  try{if((await sha(v))===PH){await RT.ref('planning').limitToFirst(1).once('value');ok=true}}catch(_){ok=false}}}
+// ---------- Codes personnels (Goussainville) + blocage des essais, vérifiés par Firebase ----------
+const ADMN='José',DAYMS=86400000,TS=()=>firebase.database.ServerValue.TIMESTAMP;
+function roC(){ro=TEAM==='P'||!CANW}
+function devT(){const u=navigator.userAgent||'';if(/iPhone/.test(u))return'iPhone';if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return'iPad';if(/Android/.test(u))return'Android';const b=/Edg\//.test(u)?'Edge':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'navigateur';return(/Mac/.test(u)?'Mac':/Windows/.test(u)?'PC':'Ordinateur')+' · '+b}
+function hm(t){const d=new Date(t),p=n=>String(n).padStart(2,'0'),td=new Date(),tm=new Date(Date.now()+DAYMS);const j=d.toDateString()===td.toDateString()?'aujourd’hui':d.toDateString()===tm.toDateString()?'demain':'le '+fd(d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()));return j+' à '+d.getHours()+' h '+p(d.getMinutes())}
+const g1=p=>RT.ref(p).get().then(s=>s.val()).catch(()=>null);
+async function rdCnt(base){const[n,ok,last]=await Promise.all(['n','ok','last'].map(k=>g1(base+'/'+k)));return{n:n||0,ok:ok||0,last:last||0}}
+function lkBox(h){$('lkb').innerHTML=h;$('lk').style.display='flex';const i=$('lkb').querySelector('input');if(i)setTimeout(()=>i.focus(),250)}
+function lkShake(){const b=$('lkb');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')}
+const lkX=()=>LKM&&LKM.cancel&&(PERSO||OLD)?`<button class="alt" onclick="lkCancel()">Annuler</button>`:'';
+function roMsg(){$('st').textContent='👁 Consultation seule : touchez votre pastille en haut pour vous connecter avec votre code personnel.';setTimeout(()=>{if($('st').textContent.startsWith('👁'))$('st').textContent=''},6000);try{closeCD&&closeCD()}catch(e){}}
+function lkCancel(){LKM=null;$('lk').style.display='none'}
+// écran « Qui êtes-vous ? »
+function lkNames(msg,opt){LKM=Object.assign({m:'names'},opt||{});const ld=(LKM.intro)?`<p class="st">${LKM.intro}</p>`:'';
+ lkBox(`<img src="icon-180.png" alt=""><h2 class="yrn">TAP ${YR}</h2><p>Qui êtes-vous ?</p>${ld}<div class="nm2">${AGG.map(a=>`<b onclick="lkPick('${a[0]}')">${esc(pre(a[0]))}</b>`).join('')}</div><div class="er" id="er">${msg||''}</div>${MEMBER&&!PERSO?'':`<button class="alt" onclick="lkTeam()">Première fois ? Code d’équipe</button>`}${lkX()}`)}
+function lkTeam(msg,then){LKM=Object.assign({},LKM||{},{m:'team',then:then||null});lkBox(`<img src="icon-180.png" alt=""><h2 class="yrn">TAP ${YR}</h2><p>Entrez le code d’équipe</p><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" onkeydown="if(event.key==='Enter')unlock()"><div class="er" id="er">${msg||''}</div><button onclick="unlock()">Entrer</button>${PERSO||OLD?'':`<button class="alt" onclick="lkNames()">J’ai déjà un code personnel</button>`}${lkX()}`)}
+function lkBlocked(what,until){lkBox(`<div class="lk2">🔒</div><h2>${what==='dev'?'Appareil bloqué':'Trop d’essais'}</h2><p>${what==='dev'?'3 codes d’équipe incorrects sur cet appareil.':'Le code de <b>'+esc(pre(what))+'</b> est bloqué après 5 erreurs.'}</p><p class="st" style="font-size:14px;margin:0 0 14px">Réessayez <b>${hm(until)}</b>,<br>ou demandez à ${ADMN} de ${what==='dev'?'débloquer cet appareil':'vous débloquer'}.</p>${what==='dev'?'':`<button class="alt" onclick="lkNames()">Choisir un autre prénom</button>`}${lkX()}`)}
+async function lkPick(id){if(!RT||!UID){$('er').textContent='Connexion nécessaire';return}if(PERSO===id&&CANW){lkDone(id);return}
+ let has=null;try{has=(await RT.ref('pinset/'+id).get()).val()}catch(e){$('er').textContent='Connexion impossible';return}
+ if(has){const c=await rdCnt('essais/'+id);if(c.n-c.ok>=5&&Date.now()<c.last+DAYMS){LKM={...LKM,m:'blk'};lkBlocked(id,c.last+DAYMS);return}lkPin(id)}
+ else if(MEMBER)lkCreate(id);
+ else lkTeam(`<span style="color:var(--mut)">${esc(pre(id))} n’a pas encore de code personnel : entrez d’abord le code d’équipe.</span>`,id)}
+function lkPin(id,msg){LKM={...LKM,m:'pin',id};lkBox(`<img src="icon-180.png" alt=""><h2 class="yrn">${esc(pre(id))}</h2><p>Votre code personnel (6 chiffres)</p><input id="ppin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" onkeydown="if(event.key==='Enter')pinGo()"><div class="er" id="er">${msg||''}</div><button onclick="pinGo()">Entrer</button><button class="alt" onclick="lkNames()">Ce n’est pas moi</button>${lkX()}`)}
+function lkCreate(id,msg){LKM={...LKM,m:'create',id};lkBox(`<img src="icon-180.png" alt=""><h2>Bienvenue ${esc(nmA(id).split(' ').pop())}</h2><p>Créez votre code personnel</p><p class="st">6 chiffres, à garder pour vous. Il servira sur vos autres appareils.</p><input id="cp1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"><input id="cp2" class="cf" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="Confirmez" onkeydown="if(event.key==='Enter')pinMake()"><div class="er" id="er">${msg||''}</div><button onclick="pinMake()">Créer mon code</button><button class="alt" onclick="lkNames()">Ce n’est pas moi</button>${lkX()}`)}
+async function pinMake(){const id=LKM&&LKM.id,a=$('cp1').value.trim(),b=$('cp2').value.trim();if(!/^\d{6}$/.test(a)){$('er').textContent='6 chiffres, s’il vous plaît';lkShake();return}if(a!==b){$('er').textContent='Les deux codes ne sont pas identiques';$('cp2').value='';lkShake();return}
+ try{await RT.ref().update({['pins/'+id]:{pin:a,t:TS()},['pinset/'+id]:true,['perso/'+UID]:{ag:id,pin:a,t:TS(),vu:TS(),dev:devT()}});lkDone(id)}
+ catch(e){let has=null;try{has=(await RT.ref('pinset/'+id).get()).val()}catch(_){}if(has)lkPin(id,'Un code existe déjà pour ce prénom');else lkCreate(id,'Création impossible (connexion ?)')}}
+async function pinGo(){const id=LKM&&LKM.id,v=$('ppin').value.trim();if(!/^\d{6}$/.test(v)){$('er').textContent='6 chiffres, s’il vous plaît';lkShake();return}
+ const b=$('lkb').querySelector('button');if(b)b.disabled=true;
+ try{const c=await rdCnt('essais/'+id),f=c.n-c.ok,nn=c.n+1,ok2=f>=5?c.n:c.ok;
+  try{await RT.ref('essais/'+id).set({n:nn,ok:ok2,last:TS(),g:v,by:UID})}catch(e){lkBlocked(id,(c.last||Date.now())+DAYMS);return}
+  try{await RT.ref('perso/'+UID).set({ag:id,pin:v,t:TS(),vu:TS(),dev:devT()})}
+  catch(e){const r=5-(nn-ok2);$('ppin').value='';if(b)b.disabled=false;if(r<=0){lkBlocked(id,Date.now()+DAYMS);return}$('er').textContent='Code incorrect · encore '+r+' essai'+(r>1?'s':'');lkShake();return}
+  try{const l=await g1('essais/'+id+'/last');await RT.ref('essais/'+id).set({n:nn,ok:nn,last:l})}catch(e){}
+  lkDone(id)}catch(e){$('er').textContent='Connexion impossible';if(b)b.disabled=false}}
+function lkDone(id){PERSO=id;CANW=true;me=id;try{localStorage.setItem('tap_me',id)}catch(e){}roC();LKM=null;$('lk').style.display='none';$('st').textContent='';if(!startRT.on)startRT();draw();tuFirst()}
+// code d’équipe : 3 erreurs → appareil bloqué 24 h
+async function unlock(){const v=$('pin').value.trim();if(!v)return;const then=LKM&&LKM.then;let ok=false;
+ if(RT&&UID&&!OLD){const c=await rdCnt('tentatives/'+UID),f=c.n-c.ok,nn=c.n+1,ok2=f>=3?c.n:c.ok;
+  try{await RT.ref('tentatives/'+UID).set({n:nn,ok:ok2,last:TS(),g:v,dev:devT()})}catch(e){lkBlocked('dev',(c.last||Date.now())+DAYMS);return}
+  try{await RT.ref('membres/'+UID).set({code:v,t:TS(),qui:PERSO?pre(PERSO):me?pre(me):'(nom pas encore choisi)',dev:devT(),vu:TS()});ok=true;MEMBER=true}
+  catch(e){const r=3-(nn-ok2);$('pin').value='';if(r<=0){lkBlocked('dev',Date.now()+DAYMS);return}$('er').textContent='Code incorrect · encore '+r+' essai'+(r>1?'s':'');lkShake();return}
+  try{const l=await g1('tentatives/'+UID+'/last');await RT.ref('tentatives/'+UID).set({n:nn,ok:nn,last:l,dev:devT()})}catch(e){}}
+ else if(RT&&UID){try{await RT.ref('membres/'+UID).set({code:v,t:Date.now(),qui:me?pre(me):'(nom pas encore choisi)'});ok=true;MEMBER=true}catch(e){try{if((await sha(v))===PH){await RT.ref('planning').limitToFirst(1).once('value');ok=true}}catch(_){ok=false}}}
  else{try{ok=(await sha(v))===PH}catch(e){}}
- if(ok){$('er').textContent='';startRT()}
- if(ok){try{localStorage.setItem('tap_ok',PH)}catch(e){}$('lk').style.display='none';if(!me)who()}
- else{$('er').textContent='Code incorrect';$('pin').value='';const b=$('lkb');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')}}
-(()=>{let ok=null;try{ok=localStorage.getItem('tap_ok')}catch(e){}if(ok!==PH){$('lk').style.display='flex';setTimeout(()=>$('pin').focus(),300)}else if(!me)who()})();
+ if(!ok){$('er').textContent='Code incorrect';$('pin').value='';lkShake();return}
+ try{localStorage.setItem('tap_ok',PH)}catch(e){}$('er').textContent='';if(OLD||PERSO)startRT();
+ if(OLD){$('lk').style.display='none';if(!me)who();return}
+ if(then){lkCreate(then);return}
+ if(PERSO){LKM=null;$('lk').style.display='none';return}
+ lkNames('',{intro:'Choisissez votre nom pour créer votre code personnel.'})}
+async function vuUp(){if(!RT||!UID)return;let t=0;try{t=+localStorage.getItem('tap_vu')||0}catch(e){}if(Date.now()-t<3600000)return;try{localStorage.setItem('tap_vu',String(Date.now()))}catch(e){}
+ const o={vu:TS(),dev:devT()};if(PERSO)RT.ref('perso/'+UID).update(o).catch(()=>{});if(MEMBER)RT.ref('membres/'+UID).update(o).catch(()=>{})}
+
+// ---------- Liste admin : appareils et codes ----------
+function svAgo(t){if(!t)return'jamais';const d=(Date.now()-t)/1000;if(d<120)return'à l’instant';if(d<3600)return'il y a '+Math.round(d/60)+' min';if(d<86400)return'il y a '+Math.round(d/3600)+' h';const j=Math.round(d/86400);return j===1?'hier':'il y a '+j+' j'}
+function svDay(t){if(!t)return'?';const d=new Date(t),p=n=>String(n).padStart(2,'0');return fd(d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()))}
+async function svDev(note){svShow('<h2>📱 Appareils et codes</h2><p class="sub">Chargement…</p>');let D;
+ try{D=await Promise.all(['membres','perso','essais','tentatives','pinset'].map(p=>RT.ref(p).get().then(s=>s.val()||{})))}catch(e){svShow(`<h2>📱 Appareils et codes</h2><p class="msg">Lecture impossible. Les nouvelles règles Firebase sont-elles publiées ?</p><button class="btn" onclick="svList()">Retour</button>`);return}
+ const[MB,PS,ES,TE,PN]=D,now=Date.now(),old=t=>t&&now-t>30*DAYMS;
+ const dv=(uid,o,m)=>{const t=(o&&o.t)||(m&&m.t),vu=(o&&o.vu)||(m&&m.vu)||t;return`<div class="d${old(vu)?' old':''}"><span>${esc((o&&o.dev)||(m&&m.dev)||'type inconnu')}${uid===UID?' <i class="me">cet appareil</i>':''}<em>${o?'code entré':'code d’équipe'} le ${svDay(t)} · vu ${svAgo(vu)}</em></span>${uid===UID?'':`<button class="r" onclick="svAct(this,'rm','${uid}')">Retirer</button>`}</div>`};
+ let n=0;const cards=AGG.map(a=>{const id=a[0],e=ES[id]||{},f=(e.n||0)-(e.ok||0),blk=f>=5&&now<(e.last||0)+DAYMS;
+  const devs=Object.entries(PS).filter(([u,o])=>o&&o.ag===id).map(([u,o])=>{n++;return dv(u,o,MB[u])});
+  const tm=Object.entries(MB).filter(([u,m])=>m&&!PS[u]&&m.qui===pre(id)).map(([u,m])=>{n++;return dv(u,null,m)});
+  const w=f>0?`<div class="wb">⚠️ ${f} essai${f>1?'s':''} raté${f>1?'s':''} · dernier ${hm(e.last)}${blk?' · bloqué jusqu’à '+hm(e.last+DAYMS).replace(/^le /,'le '):''}</div>`:'';
+  return`<div class="dv${f>0?' warn':''}${!devs.length&&!tm.length&&!PN[id]?' old':''}"><h4>${esc(pre(id))} <small>${PN[id]?'code ✓':'pas encore de code'}</small></h4>${w}${devs.join('')}${tm.join('')}<div class="bt">${f>0?`<button onclick="svAct(this,'unb','${id}')">Débloquer</button>`:''}${PN[id]?`<button onclick="svAct(this,'rst','${id}')">Réinitialiser le code</button>`:''}</div></div>`});
+ const gq=new Set(AGG.map(a=>pre(a[0])));const others=Object.entries(MB).filter(([u,m])=>m&&!PS[u]&&!gq.has(m.qui)).map(([u,m])=>{n++;return dv(u,null,m)});
+ const tries=Object.entries(TE).filter(([u,t])=>t&&(t.n||0)-(t.ok||0)>0).sort((x,y)=>(y[1].last||0)-(x[1].last||0)).map(([u,t])=>{const f=t.n-t.ok,blk=f>=3&&now<t.last+DAYMS;return`<div class="dv${blk?' warn':''}"><h4>${esc(t.dev||'Appareil')} <small>code d’équipe</small></h4><div class="${blk?'wb':'sm'}">${f} essai${f>1?'s':''} raté${f>1?'s':''} · dernier ${hm(t.last)}${blk?' · bloqué jusqu’à '+hm(t.last+DAYMS):' · pas bloqué'}</div><div class="bt">${blk?`<button onclick="svAct(this,'unt','${u}')">Débloquer</button>`:''}<button onclick="svAct(this,'clr','${u}')">Effacer</button></div></div>`});
+ svShow(`<h2>📱 Appareils et codes</h2><p class="sub">Goussainville · ${n} appareil${n>1?'s':''}</p>${note?`<p class="msg">${note}</p>`:''}${cards.join('')}${others.length?`<h3 class="svh">🔑 Code d’équipe sans profil</h3><div class="dv">${others.join('')}</div>`:''}<h3 class="svh">🚫 Tentatives refusées</h3>${tries.join('')||'<p class="msg">Aucune tentative ratée.</p>'}<button class="btn" onclick="svList()">Retour aux sauvegardes</button>`)}
+async function svAct(b,k,x){if(b.dataset.c!=='1'){b.dataset.c='1';const t=b.textContent;b.textContent='Confirmer ?';b.classList.add('cf');setTimeout(()=>{if(b.isConnected){b.dataset.c='';b.textContent=t;b.classList.remove('cf')}},3500);return}
+ b.disabled=true;try{
+ if(k==='rm'){await RT.ref().update({['membres/'+x]:null,['perso/'+x]:null});svDev('✓ Appareil retiré')}
+ else if(k==='unb'){const e=(await RT.ref('essais/'+x).get()).val()||{};await RT.ref('essais/'+x).set({n:e.n||0,ok:e.n||0,last:e.last||Date.now()});svDev('✓ '+pre(x)+' débloqué')}
+ else if(k==='rst'){const ps=(await RT.ref('perso').get()).val()||{},o={['pins/'+x]:null,['pinset/'+x]:null,['essais/'+x]:null};for(const u in ps)if(ps[u]&&ps[u].ag===x)o['perso/'+u]=null;await RT.ref().update(o);svDev('✓ Code de '+pre(x)+' effacé : il en recréera un avec le code d’équipe')}
+ else if(k==='unt'){const t=(await RT.ref('tentatives/'+x).get()).val()||{};await RT.ref('tentatives/'+x).set({n:t.n||0,ok:t.n||0,last:t.last||Date.now(),dev:t.dev||''});svDev('✓ Appareil débloqué')}
+ else if(k==='clr'){await RT.ref('tentatives/'+x).remove();svDev()}}
+ catch(e){svDev('⚠ Action refusée (règles Firebase ?)')}}
+
+(()=>{let ok=null;try{ok=localStorage.getItem('tap_ok')}catch(e){}if(ok!==PH){lkBox('<img src="icon-180.png" alt=""><h2 class="yrn">TAP '+YR+'</h2><p>Connexion…</p>')}})();
 ['gesturestart','gesturechange','gestureend'].forEach(e=>document.addEventListener(e,x=>x.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lt<300&&!e.target.closest('input,button,select,label,textarea,a,[onclick]'))e.preventDefault();lt=n},{passive:false});
 
 // ---------- Bulle de note au survol de la souris (PC) ----------
@@ -1225,7 +1311,7 @@ async function svList(note){svShow('<h2>💾 Sauvegardes</h2><p class="sub">Char
  // ne garder que les 8 dernières
  ids.slice(8).forEach(id=>{RT.ref('sauvegardes/'+id).remove().catch(()=>{});RT.ref('sauvegardes_liste/'+id).remove().catch(()=>{})});
  const K={auto:'automatique',man:'manuelle',avant:'avant restauration'};
- svShow(`<h2>💾 Sauvegardes</h2><p class="sub">Une copie automatique par semaine · 8 gardées</p><button class="btn" id="svnow" onclick="svNow()">＋ Sauvegarder maintenant</button>${note?`<p class="msg">${note}</p>`:''}${ids.slice(0,8).map(id=>{const m=L[id];return `<div class="row"><div class="d"><b>${esc(svWhen(m.t).split(' · ')[0])}</b><small>${esc(svWhen(m.t).split(' · ')[1])} · ${K[m.kind]||esc(m.kind||'')}${m.by?' · '+esc(m.by):''}</small></div><button title="Télécharger" onclick="svDl('${id}')">⬇</button><button class="r" title="Restaurer" onclick="svAsk('${id}')">↺</button></div>`}).join('')||'<p class="msg">Aucune sauvegarde pour le moment.</p>'}<button class="ft" onclick="svForget()">Oublier le code sur cet appareil</button>`)}
+ svShow(`<h2>💾 Sauvegardes</h2><p class="sub">Une copie automatique par semaine · 8 gardées</p><button class="btn" onclick="svDev()" style="margin-bottom:8px">📱 Appareils et codes</button><button class="btn" id="svnow" onclick="svNow()">＋ Sauvegarder maintenant</button>${note?`<p class="msg">${note}</p>`:''}${ids.slice(0,8).map(id=>{const m=L[id];return `<div class="row"><div class="d"><b>${esc(svWhen(m.t).split(' · ')[0])}</b><small>${esc(svWhen(m.t).split(' · ')[1])} · ${K[m.kind]||esc(m.kind||'')}${m.by?' · '+esc(m.by):''}</small></div><button title="Télécharger" onclick="svDl('${id}')">⬇</button><button class="r" title="Restaurer" onclick="svAsk('${id}')">↺</button></div>`}).join('')||'<p class="msg">Aucune sauvegarde pour le moment.</p>'}<button class="ft" onclick="svForget()">Oublier le code sur cet appareil</button>`)}
 async function svNow(){const b=$('svnow');if(b){b.disabled=true;b.textContent='Sauvegarde…'}try{await svSnap('man');svList('✓ Sauvegarde créée')}catch(e){svList('⚠ Échec de la sauvegarde (connexion ?)')}}
 async function svDl(id){try{const v=(await RT.ref('sauvegardes/'+id).get()).val(),m=(await RT.ref('sauvegardes_liste/'+id).get()).val()||{};const d=new Date(m.t||+id),p=n=>String(n).padStart(2,'0');
  const blob=new Blob([JSON.stringify({app:'TAP',version:1,t:m.t||+id,kind:m.kind||'',by:m.by||'',data:v},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`TAP-sauvegarde-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}h${p(d.getMinutes())}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}catch(e){svList('⚠ Téléchargement impossible')}}
