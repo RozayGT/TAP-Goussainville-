@@ -435,6 +435,7 @@ html.emb .yg{padding:0 10px 12px!important;gap:8px!important}
 html.emb #sh{max-height:90vh}
 .wrap,.tabs,.ywho,#tabs{overscroll-behavior:none!important;overscroll-behavior-x:none!important}
 .wrap{overscroll-behavior-y:auto!important}
+.wrap:not(.vsc){overflow-y:hidden!important}
 html,body{overscroll-behavior:none}
 #ud{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto!important;transform:translateY(-180%)!important}
 #ud.o{transform:none!important}
@@ -721,7 +722,7 @@ if(ow&&ow.dataset.yr==YR+TEAM){if(plan.h!==TB){const sx=ow.scrollLeft,sy=ow.scro
  ow.scrollLeft=sx;ow.scrollTop=sy;plan.h=TB;plan.R=RW2;ow._sb=null;ow._ms=null;setLab(mo);sbar();vsc();ancRe()}return}
 plan.h=TB;plan.R=RW2;$('main').innerHTML=`${TEAM==='P'?`<div class="pban">${PB}</div>`:''}<div class="wrap" data-yr="${YR}${TEAM}">${TB}</div><div class="sbar"><i></i></div>`;
 const w=document.querySelector('.wrap');setLab(mo);dragW(w);rangeW(w);w.addEventListener('scroll',()=>{sbar();if(plan.rq)return;plan.rq=requestAnimationFrame(()=>{plan.rq=0;if(!DS.on)scMo()})},{passive:true});requestAnimationFrame(()=>{sbar();vsc()})}
-function vsc(){const w=document.querySelector('#main > .wrap');if(w)w.classList.toggle('vsc',w.scrollHeight>w.clientHeight+1)}
+function vsc(){const w=document.querySelector('#main > .wrap');if(w)w.classList.toggle('vsc',w.scrollHeight>w.clientHeight+3)}
 addEventListener('resize',()=>requestAnimationFrame(vsc));
 function sbar(){const w=document.querySelector('#main > .wrap'),b=document.querySelector('#main > .sbar');if(!w||!b)return;let D=w._sb;if(!D||D.iw!==innerWidth||(!D.off&&(D.sw!==w.scrollWidth||D.cw!==w.clientWidth))){if(!b.offsetParent){w._sb={iw:innerWidth,off:1};return}const nm=w.querySelector('th.nm'),o=nm?nm.offsetWidth*ZM:0;b.style.setProperty('--sbo',o+'px');const vis=w.clientWidth-o,tot=w.scrollWidth-o,bw=b.clientWidth;D=w._sb={iw:innerWidth,sw:w.scrollWidth,cw:w.clientWidth,max:w.scrollWidth-w.clientWidth,bw,tw:Math.max(24,bw*vis/Math.max(tot,1))};b.firstChild.style.width=D.tw+'px';}if(D.off)return;const x=D.max>0?(D.bw-D.tw)*Math.min(1,Math.max(0,w.scrollLeft/D.max)):0;b.firstChild.style.transform=`translateX(${x}px)`}
 
