@@ -1,12 +1,12 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#a5b4fc"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TAP"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="favicon.png"><script>(()=>{document.documentElement.dataset.skin='gla'})()</script><script>(()=>{let e=false;try{e=window.self!==window.top}catch(_){e=true}if(e)document.documentElement.classList.add('emb')})()</script><title>TAP 2027</title>
-<style>html,body{overflow-x:hidden;max-width:100vw}
+<style>html,body{overflow-x:hidden;max-width:100vw}@supports (overflow-x:clip){html,body{overflow-x:clip}}
 :root{color-scheme:light;--slot:#d5dde8;--slotbg:transparent;--bg:#eef2f8;--card:#fff;--ink:#1a2233;--mut:#6b7280;--line:#dfe5ee;--navy:#1f3a5f;--we:#eef3fa;--hol:#fff0d6;--ac:#4a63e0;--hd:linear-gradient(120deg,#5b4bd6,#1fa2ff);--neg:#e11d48;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e131c;--card:#171f2c;--ink:#e8eef6;--mut:#93a1b3;--line:#263142;--navy:#0d2038;--we:#1b2535;--hol:#3d2c0e;--ac:#6f86ff;--slot:#334157;--slotbg:transparent;--hd:linear-gradient(120deg,#3a2f9a,#0f6fc0);--neg:#ff6b81}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0e131c;--card:#171f2c;--ink:#e8eef6;--mut:#93a1b3;--line:#263142;--navy:#0d2038;--we:#1b2535;--hol:#3d2c0e;--ac:#6f86ff;--slot:#334157;--slotbg:transparent;--hd:linear-gradient(120deg,#3a2f9a,#0f6fc0);--neg:#ff6b81}
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y;overscroll-behavior:none}
-body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button,td.c,.a,.b{touch-action:manipulation}
 input{-webkit-user-select:text;user-select:text}
 .wrap{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scroll-behavior:smooth}
@@ -436,7 +436,7 @@ html.emb #sh{max-height:90vh}
 .wrap,.tabs,.ywho,#tabs{overscroll-behavior:none!important;overscroll-behavior-x:none!important}
 .wrap{overscroll-behavior-y:auto!important}
 .wrap:not(.vsc){overflow-y:hidden!important}
-html,body{overscroll-behavior:none}
+html{overscroll-behavior:none}
 #ud{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto!important;transform:translateY(-180%)!important}
 #ud.o{transform:none!important}
 @media (min-width:900px){#ud{top:16px}}
@@ -750,14 +750,8 @@ function rangeW(w){RW=w;let t=null,st=null,x0=0,y0=0,cur=null,raf=0,lx=0,ly=0,ki
  const end=()=>{clearTimeout(t);cancelAnimationFrame(raf);const wasOn=DS.on;G=null;ovClear();SEL=new Set();if(wasOn)requestAnimationFrame(()=>{if(!DS.on)scMo()});if(!DS.on||!st){st=null;const p=PRS.td;if(p){setTimeout(()=>{p.classList.remove('prs');if(PRS.td===p)PRS.td=null},Math.max(120,320-(performance.now()-(PRS.at||0))))}return}prsOff();DS.on=false;w.style.scrollBehavior='';w.classList.remove('rsel-on');kill=Date.now();
   const[a,k0,l]=st,lo=k0<cur?k0:cur,hi=k0<cur?cur:k0;st=null;if(lo===hi){document.querySelectorAll('td.rsel').forEach(x=>x.classList.remove('rsel'));ancOn(w,a,lo,l);return}RANGE={a,k:lo,end:hi};_openS(a,lo,l);paintKeep(a,lo,hi)};
  const paintKeep=(a,lo,hi)=>w.querySelectorAll(`[data-s^="${a}|"]`).forEach(el=>{const k=el.dataset.s.split('|')[1];if(k>=lo&&k<=hi)el.closest('td').classList.add('rsel')});
- // Secours : si le navigateur ne fait pas défiler la page quand on glisse verticalement sur le planning (vu sur Android), on la fait défiler nous-mêmes.
- const VF={};const vfStop=()=>{cancelAnimationFrame(VF.raf);VF.raf=0};
- w.addEventListener('touchstart',e=>{vfStop();if(e.touches.length!==1){VF.on=0;return cancel()}const p=e.touches[0];Object.assign(VF,{x:p.clientX,y:p.clientY,sy:scrollY,st:w.scrollTop,sl:w.scrollLeft,on:0,dead:0,ly:p.clientY,lt:performance.now(),v:0});start(p.clientX,p.clientY)},{passive:true});
- w.addEventListener('touchmove',e=>{const p=e.touches[0];if(DS.on){e.preventDefault();move(p.clientX,p.clientY);return}if(t&&Math.hypot(p.clientX-x0,p.clientY-y0)>8)cancel();
-  if(e.touches.length!==1||VF.dead)return;const dx=p.clientX-VF.x,dy=p.clientY-VF.y;
-  if(!VF.on){if(Math.abs(dy)<14)return;if(Math.abs(dy)<=Math.abs(dx)*1.2||scrollY!==VF.sy||w.scrollTop!==VF.st||Math.abs(w.scrollLeft-VF.sl)>2||!e.cancelable){VF.dead=1;return}VF.on=1;VF.y0=p.clientY;VF.s0=scrollY}
-  e.preventDefault();window.scrollTo(0,VF.s0-(p.clientY-VF.y0));const n=performance.now(),dt=Math.max(1,n-VF.lt);VF.v=.8*((VF.ly-p.clientY)/dt)+.2*VF.v;VF.ly=p.clientY;VF.lt=n},{passive:false});
- w.addEventListener('touchend',()=>{if(!VF.on)return;VF.on=0;let v=VF.v*16;if(Math.abs(v)<1)return;const step=()=>{window.scrollBy(0,v);v*=.95;if(Math.abs(v)>.5)VF.raf=requestAnimationFrame(step);else VF.raf=0};VF.raf=requestAnimationFrame(step)},{passive:true});
+ w.addEventListener('touchstart',e=>{if(e.touches.length!==1)return cancel();const p=e.touches[0];start(p.clientX,p.clientY)},{passive:true});
+ w.addEventListener('touchmove',e=>{const p=e.touches[0];if(DS.on){e.preventDefault();move(p.clientX,p.clientY)}else if(t&&Math.hypot(p.clientX-x0,p.clientY-y0)>8)cancel()},{passive:false});
  w.addEventListener('touchend',end);w.addEventListener('touchcancel',()=>{cancel();if(DS.on){DS.on=false;w.classList.remove('rsel-on');cancelAnimationFrame(raf);G=null;ovClear();SEL=new Set();document.querySelectorAll('td.rsel').forEach(x=>x.classList.remove('rsel'))}});
  w.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)start(e.clientX,e.clientY)});
  RH.move=e=>{if(e.pointerType!=='mouse')return;if(DS.on&&st)move(e.clientX,e.clientY);else if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>6)cancel()};RH.up=e=>{if(e.pointerType==='mouse')end()};
