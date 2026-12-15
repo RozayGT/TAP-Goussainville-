@@ -750,8 +750,14 @@ function rangeW(w){RW=w;let t=null,st=null,x0=0,y0=0,cur=null,raf=0,lx=0,ly=0,ki
  const end=()=>{clearTimeout(t);cancelAnimationFrame(raf);const wasOn=DS.on;G=null;ovClear();SEL=new Set();if(wasOn)requestAnimationFrame(()=>{if(!DS.on)scMo()});if(!DS.on||!st){st=null;const p=PRS.td;if(p){setTimeout(()=>{p.classList.remove('prs');if(PRS.td===p)PRS.td=null},Math.max(120,320-(performance.now()-(PRS.at||0))))}return}prsOff();DS.on=false;w.style.scrollBehavior='';w.classList.remove('rsel-on');kill=Date.now();
   const[a,k0,l]=st,lo=k0<cur?k0:cur,hi=k0<cur?cur:k0;st=null;if(lo===hi){document.querySelectorAll('td.rsel').forEach(x=>x.classList.remove('rsel'));ancOn(w,a,lo,l);return}RANGE={a,k:lo,end:hi};_openS(a,lo,l);paintKeep(a,lo,hi)};
  const paintKeep=(a,lo,hi)=>w.querySelectorAll(`[data-s^="${a}|"]`).forEach(el=>{const k=el.dataset.s.split('|')[1];if(k>=lo&&k<=hi)el.closest('td').classList.add('rsel')});
- w.addEventListener('touchstart',e=>{if(e.touches.length!==1)return cancel();const p=e.touches[0];start(p.clientX,p.clientY)},{passive:true});
- w.addEventListener('touchmove',e=>{const p=e.touches[0];if(DS.on){e.preventDefault();move(p.clientX,p.clientY)}else if(t&&Math.hypot(p.clientX-x0,p.clientY-y0)>8)cancel()},{passive:false});
+ // Secours : si le navigateur ne fait pas défiler la page quand on glisse verticalement sur le planning (vu sur Android), on la fait défiler nous-mêmes.
+ const VF={};const vfStop=()=>{cancelAnimationFrame(VF.raf);VF.raf=0};
+ w.addEventListener('touchstart',e=>{vfStop();if(e.touches.length!==1){VF.on=0;return cancel()}const p=e.touches[0];Object.assign(VF,{x:p.clientX,y:p.clientY,sy:scrollY,st:w.scrollTop,sl:w.scrollLeft,on:0,dead:0,ly:p.clientY,lt:performance.now(),v:0});start(p.clientX,p.clientY)},{passive:true});
+ w.addEventListener('touchmove',e=>{const p=e.touches[0];if(DS.on){e.preventDefault();move(p.clientX,p.clientY);return}if(t&&Math.hypot(p.clientX-x0,p.clientY-y0)>8)cancel();
+  if(e.touches.length!==1||VF.dead)return;const dx=p.clientX-VF.x,dy=p.clientY-VF.y;
+  if(!VF.on){if(Math.abs(dy)<14)return;if(Math.abs(dy)<=Math.abs(dx)*1.2||scrollY!==VF.sy||w.scrollTop!==VF.st||Math.abs(w.scrollLeft-VF.sl)>2||!e.cancelable){VF.dead=1;return}VF.on=1;VF.y0=p.clientY;VF.s0=scrollY}
+  e.preventDefault();window.scrollTo(0,VF.s0-(p.clientY-VF.y0));const n=performance.now(),dt=Math.max(1,n-VF.lt);VF.v=.8*((VF.ly-p.clientY)/dt)+.2*VF.v;VF.ly=p.clientY;VF.lt=n},{passive:false});
+ w.addEventListener('touchend',()=>{if(!VF.on)return;VF.on=0;let v=VF.v*16;if(Math.abs(v)<1)return;const step=()=>{window.scrollBy(0,v);v*=.95;if(Math.abs(v)>.5)VF.raf=requestAnimationFrame(step);else VF.raf=0};VF.raf=requestAnimationFrame(step)},{passive:true});
  w.addEventListener('touchend',end);w.addEventListener('touchcancel',()=>{cancel();if(DS.on){DS.on=false;w.classList.remove('rsel-on');cancelAnimationFrame(raf);G=null;ovClear();SEL=new Set();document.querySelectorAll('td.rsel').forEach(x=>x.classList.remove('rsel'))}});
  w.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)start(e.clientX,e.clientY)});
  RH.move=e=>{if(e.pointerType!=='mouse')return;if(DS.on&&st)move(e.clientX,e.clientY);else if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>6)cancel()};RH.up=e=>{if(e.pointerType==='mouse')end()};
