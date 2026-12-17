@@ -1147,7 +1147,7 @@ function startRT(){const rt=RT;if(!rt||startRT.on)return;startRT.on=1;syS('sync'
 db={doc:p=>({update:o=>rt.ref(p+'/d').update(o.d),set:o=>rt.ref(p).set(o)})};
 $('st').textContent='';
 ALL.forEach(a=>rt.ref('planning/'+a[0]+'/d').on('value',s=>{const v=s.val()||{};{const o={};for(const k in v){const x=v[k];o[k]=Array.isArray(x)?[x[0]||'',x[1]||'']:[(x&&x[0])||'',(x&&x[1])||'']}data[a[0]]=o;try{localStorage.setItem('tap27_'+a[0],JSON.stringify(o))}catch(e){}drawSoon()}},e=>{if(e&&/permission/i.test(e.code||e.message||''))lockShow(MEMBER?'🔑 Le code d’équipe a changé : entrez le nouveau code.':'🔒 Sécurité renforcée : entrez le code d’équipe une fois.');else $('st').textContent='⚠️ Connexion impossible : vérifiez les règles Firebase'}))}
-function lockShow(msg){delete document.documentElement.dataset.sy;if($('syt'))$('syt').textContent='';if(!startRT.on&&$('lk').style.display==='flex')return;startRT.on=0;try{RT&&['notes','nuits','imports','historique'].concat(ALL.map(a=>'planning/'+a[0]+'/d')).forEach(p=>RT.ref(p).off())}catch(e){}try{localStorage.removeItem('tap_ok')}catch(e){}if(OLD)lkTeam(msg);else lkNames(msg)}
+function lockShow(msg){if(LKM&&LKM.m==='blk')return;delete document.documentElement.dataset.sy;if($('syt'))$('syt').textContent='';if(!startRT.on&&$('lk').style.display==='flex')return;startRT.on=0;try{RT&&['notes','nuits','imports','historique'].concat(ALL.map(a=>'planning/'+a[0]+'/d')).forEach(p=>RT.ref(p).off())}catch(e){}try{localStorage.removeItem('tap_ok')}catch(e){}if(OLD)lkTeam(msg);else lkNames(msg)}
 (async()=>{if(!CFG.databaseURL){return}
 try{const v='10.12.2';await ld(`https://www.gstatic.com/firebasejs/${v}/firebase-app-compat.js`);await ld(`https://www.gstatic.com/firebasejs/${v}/firebase-database-compat.js`);
 firebase.initializeApp(CFG);RT=firebase.database();
@@ -1155,6 +1155,7 @@ firebase.initializeApp(CFG);RT=firebase.database();
  try{await ld(`https://www.gstatic.com/firebasejs/${v}/firebase-auth-compat.js`);const cr=await firebase.auth().signInAnonymously();UID=cr.user&&cr.user.uid}catch(e){UID=null}
  if(UID){try{MEMBER=(await RT.ref('membres/'+UID).once('value')).exists()}catch(e){}
   try{await RT.ref('pinset').get();OLD=false}catch(e){OLD=true}
+  if(!OLD&&!svAdm()){const c=await rdCnt('tentatives/'+UID);if(c.n-c.ok>=3&&Date.now()<c.last+DEVMS){LKM={m:'blk'};lkBlocked('dev',c.last+DEVMS);syS('ok');return}}
   if(!OLD){try{const p=(await RT.ref('perso/'+UID).get()).val();if(p&&p.ag){if((await RT.ref('pinset/'+p.ag).get()).val())PERSO=p.ag;else RT.ref('perso/'+UID).remove().catch(()=>{})}}catch(e){}}}
  else OLD=true;
  CANW=OLD||!!PERSO;if(PERSO){me=PERSO;try{localStorage.setItem('tap_me',me)}catch(e){}}roC();
@@ -1193,6 +1194,7 @@ function lkBox(h){$('lkb').innerHTML=h;$('lk').style.display='flex';const i=$('l
 function lkShake(){const b=$('lkb');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')}
 const lkX=()=>LKM&&LKM.cancel&&(PERSO||OLD)?`<button class="alt" onclick="lkCancel()">Annuler</button>`:'';
 function roMsg(){$('st').textContent='👁 Consultation seule : touchez votre pastille en haut pour vous connecter avec votre code personnel.';setTimeout(()=>{if($('st').textContent.startsWith('👁'))$('st').textContent=''},6000);try{closeCD&&closeCD()}catch(e){}}
+function devLock(until){if(svAdm()){lkBlocked('dev',until);return}PERSO=null;CANW=false;roC();LKM={m:'blk'};lkBlocked('dev',until)}
 function lkCancel(){LKM=null;$('lk').style.display='none'}
 // écran « Qui êtes-vous ? »
 function lkNames(msg,opt){LKM=Object.assign({m:'names'},opt||{});const ld=(LKM.intro)?`<p class="st">${LKM.intro}</p>`:'';
@@ -1221,9 +1223,9 @@ function lkDone(id){setTimeout(admChk,1500);PERSO=id;CANW=true;me=id;try{localSt
 // code d’équipe : 3 erreurs → appareil bloqué 24 h
 async function unlock(){const v=$('pin').value.trim();if(!v)return;const then=LKM&&LKM.then;let ok=false;
  if(RT&&UID&&!OLD){const c=await rdCnt('tentatives/'+UID),f=c.n-c.ok,nn=c.n+1,ok2=f>=3?c.n:c.ok;
-  try{await RT.ref('tentatives/'+UID).set({n:nn,ok:ok2,last:TS(),g:v,dev:devT()})}catch(e){lkBlocked('dev',(c.last||Date.now())+DEVMS);return}
+  try{await RT.ref('tentatives/'+UID).set({n:nn,ok:ok2,last:TS(),g:v,dev:devT()})}catch(e){devLock((c.last||Date.now())+DEVMS);return}
   try{await RT.ref('membres/'+UID).set({code:v,t:TS(),qui:PERSO?pre(PERSO):me?pre(me):'(nom pas encore choisi)',dev:devT(),vu:TS()});ok=true;MEMBER=true}
-  catch(e){const r=3-(nn-ok2);$('pin').value='';if(r<=0){lkBlocked('dev',Date.now()+DEVMS);return}$('er').textContent='Code incorrect · encore '+r+' essai'+(r>1?'s':'');lkShake();return}
+  catch(e){const r=3-(nn-ok2);$('pin').value='';if(r<=0){devLock(Date.now()+DEVMS);return}$('er').textContent='Code incorrect · encore '+r+' essai'+(r>1?'s':'');lkShake();return}
   try{const l=await g1('tentatives/'+UID+'/last');await RT.ref('tentatives/'+UID).set({n:nn,ok:nn,last:l,dev:devT()})}catch(e){}}
  else if(RT&&UID){try{await RT.ref('membres/'+UID).set({code:v,t:Date.now(),qui:me?pre(me):'(nom pas encore choisi)'});ok=true;MEMBER=true}catch(e){try{if((await sha(v))===PH){await RT.ref('planning').limitToFirst(1).once('value');ok=true}}catch(_){ok=false}}}
  else{try{ok=(await sha(v))===PH}catch(e){}}
